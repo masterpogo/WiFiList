@@ -1,0 +1,29 @@
+name: Build APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pobierz kod
+        uses: actions/checkout@v4
+
+      - name: Skonfiguruj Javę
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Nadaj uprawnienia Gradle
+        run: chmod +x gradlew
+
+      - name: Zbuduj plik APK
+        run: ./gradlew assembleDebug
+
+      - name: Zapisz gotowy plik APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: WiFiList-debug
+          path: app/build/outputs/apk/debug/*.apk
