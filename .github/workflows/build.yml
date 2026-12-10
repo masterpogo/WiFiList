@@ -16,6 +16,9 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
+      - name: Zaktualizuj compileSdk do 35
+        run: sed -i 's/compileSdk = 34/compileSdk = 35/g; s/compileSdk 34/compileSdk 35/g' app/build.gradle.kts
+
       - name: Nadaj uprawnienia Gradle
         run: chmod +x gradlew
 
